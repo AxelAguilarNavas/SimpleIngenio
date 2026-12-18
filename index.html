@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Ingenio · Grandes ideas para tu día a día</title>
+<meta name="description" content="Guías, ebooks y plantillas prácticas para resolver problemas cotidianos: IA, productividad, cocina, emprendimiento y finanzas personales.">
+<link rel="icon" type="image/webp" href="assets/logo.webp">
+<meta property="og:title" content="Simple Ingenio · Grandes ideas para tu día a día">
+<meta property="og:description" content="Guías, ebooks y plantillas prácticas en español, directas al punto y a precio accesible.">
+<meta property="og:image" content="assets/banner.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fdf5e6,#0b1d1b);--ink:light-dark(#0c2a27,#f4efe2);--mut:light-dark(#4f6460,#a9bdb8);
+--line:light-dark(#e6dcc6,#1f3a36);--card:light-dark(#f8ecd3,#112b28);
+--brand:#04524b;--brand2:light-dark(#04524b,#06403a);--accent:#ff8200;--onbrand:#fdf5e6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--brand2);color:var(--onbrand)}
+nav{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo svg{flex:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;opacity:.9;font-weight:500}
+nav ul a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.accent{background:var(--accent);color:#1a0f00}
+.btn.ghost{border:1.5px solid currentColor;background:transparent}
+@media(max-width:720px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--brand2);color:var(--onbrand)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero .eyebrow{display:inline-block;margin:0 0 14px;font:700 14px "Plus Jakarta Sans",sans-serif;color:var(--accent);letter-spacing:.02em}
+.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.04;margin:0 0 18px;font-weight:800}
+.hero p.sub{font-size:18px;max-width:34em;margin:0 0 28px;opacity:.92}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:14px;opacity:.9;padding:0;list-style:none}
+.facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
+.stack3{position:relative;height:clamp(300px,36vw,440px)}
+.stack3 .cover{position:absolute;width:52%;top:50%;left:50%;box-shadow:0 30px 50px -18px rgba(0,0,0,.55)}
+.stack3 .cover:nth-child(1){transform:translate(-105%,-46%) rotate(-9deg)}
+.stack3 .cover:nth-child(2){transform:translate(-50%,-54%) rotate(1deg);z-index:2}
+.stack3 .cover:nth-child(3){transform:translate(0%,-44%) rotate(10deg)}
+.floor{position:absolute;left:8%;right:8%;bottom:4%;height:18px;border-radius:50%;background:rgba(0,0,0,.25);filter:blur(6px)}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}.stack3{height:300px;max-width:460px;width:100%;margin-inline:auto}}
+
+/* cover */
+.cover{aspect-ratio:3/4;border-radius:6px 12px 12px 6px;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:9% 10% 10%}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:6%;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.08))}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 45%)}
+.cover .k{font:600 11px/1.2 Inter,sans-serif;opacity:.85;position:relative}
+.cover .t{font:800 clamp(15px,1.8vw,22px)/1.08 "Plus Jakarta Sans",sans-serif;position:relative;letter-spacing:-.01em}
+.cover svg{position:absolute;right:-8%;bottom:-6%;width:72%;height:auto;opacity:.95}
+.cover .si{position:relative;font:700 11px/1 "Plus Jakarta Sans",sans-serif;opacity:.9}
+.cover.dark{color:#0c2a27}
+
+/* catalogue */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.06;margin:0}
+.lead{color:var(--mut);margin:8px 0 0;max-width:40em}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip b{font-weight:600;opacity:.55;margin-left:6px}
+#q{margin-left:auto;min-height:44px;font-size:16px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,280px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.prod{display:flex;flex-direction:column;background:var(--card);border-radius:16px;padding:16px;text-decoration:none;transition:transform .2s}
+.prod:hover{transform:translateY(-4px)}
+.prod .cover{box-shadow:0 14px 26px -14px rgba(0,0,0,.45)}
+.prod h3{font-size:19px;line-height:1.2;margin:16px 0 6px}
+.prod p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:10px;flex-wrap:wrap}
+.price{font:800 22px/1 "Plus Jakarta Sans",sans-serif}
+.price s{font:500 14px Inter,sans-serif;color:var(--mut);margin-left:6px}
+.go{font-weight:600;font-size:15px;color:var(--brand);white-space:nowrap}
+:root[data-theme=dark] .go{color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .go{color:var(--accent)}}
+.tag{font-size:13px;font-weight:600;color:var(--mut)}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:16px}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+
+/* niches */
+.niches{background:var(--card)}
+.nrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:28px}
+.niche{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:16px;background:var(--bg);text-decoration:none;cursor:pointer;border:0;text-align:left;color:var(--ink)}
+.niche i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.niche strong{font:700 18px/1.2 "Plus Jakarta Sans",sans-serif}
+.niche span{color:var(--mut);font-size:14px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:32px}
+.step{border-top:2px solid var(--ink);padding-top:18px}
+.step h3{font-size:21px;margin:0 0 6px}
+.step p{margin:0;color:var(--mut)}
+.step .n{font:800 44px/1 "Plus Jakarta Sans",sans-serif;color:var(--accent);display:block;margin-bottom:10px}
+
+/* closing */
+.close{background:var(--accent);color:#1a0f00}
+.close .in{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.close h2{max-width:16em}
+.close .btn{background:#0c2a27;color:#fdf5e6}
+footer{background:#071a18;color:#c5d3cf;font-size:14px}
+footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h4{color:#fdf5e6;margin:0 0 10px;font:700 15px "Plus Jakarta Sans",sans-serif}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer .logo{color:#fdf5e6;margin-bottom:10px}
+.legal{border-top:1px solid #1f3a36;margin-top:32px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:720px){footer .in{grid-template-columns:1fr 1fr}footer .in>div:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+<nav aria-label="Principal">
+  <a class="logo" href="#inicio" aria-label="Simple Ingenio, inicio">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#fdf5e6"/><path d="M9 19.5c1.3 1.4 3.4 2.2 5.7 2.2 3 0 5-1.5 5-3.7 0-4.8-10-2.6-10-7.3 0-2.1 2-3.6 4.8-3.6 2 0 3.8.7 5 1.9" fill="none" stroke="#04524b" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4l1.2 3 3 1.2-3 1.2L22 12.4l-1.2-3-3-1.2 3-1.2z" fill="#ff8200"/></svg>
+    Simple Ingenio
+  </a>
+  <ul>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#nichos">Temas</a></li>
+    <li><a href="#como">Cómo comprar</a></li>
+  </ul>
+  <a class="btn accent" href="#catalogo">Ver productos</a>
+</nav>
+</header>
+
+<main>
+<section class="hero band" id="inicio">
+  <div class="in">
+    <div>
+      <span class="eyebrow">Grandes ideas para tu día a día</span>
+      <h1>Guías prácticas para resolver lo cotidiano</h1>
+      <p class="sub">Ebooks, plantillas y recursos descargables sobre inteligencia artificial, productividad, cocina, emprendimiento y finanzas personales. Directos al punto y a precio accesible.</p>
+      <div class="cta">
+        <a class="btn accent" href="#catalogo">Explorar el catálogo</a>
+        <a class="btn ghost" href="#nichos">Elegir por tema</a>
+      </div>
+      <ul class="facts">
+        <li>Descarga inmediata</li>
+        <li>Pago seguro con Hotmart</li>
+        <li>En español, para Latinoamérica</li>
+      </ul>
+    </div>
+    <div class="stack3" id="hero-covers" aria-hidden="true"><div class="floor"></div></div>
+  </div>
+</section>
+
+<section class="band" id="catalogo">
+  <div class="in">
+    <div class="head">
+      <div>
+        <h2>Catálogo</h2>
+        <p class="lead">Cada producto tiene su propia página con el detalle del contenido, vista previa y botón de compra.</p>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
+      <input id="q" type="search" placeholder="Buscar un producto" aria-label="Buscar un producto">
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Productos, precios y enlaces de ejemplo. Se reemplazan editando la lista PRODUCTOS al final de este archivo.</p>
+  </div>
+</section>
+
+<section class="band niches" id="nichos">
+  <div class="in">
+    <h2>Elige por tema</h2>
+    <p class="lead">Recursos breves y aplicables, organizados por el problema que resuelven.</p>
+    <div class="nrow" id="nrow"></div>
+  </div>
+</section>
+
+<section class="band" id="como">
+  <div class="in">
+    <h2>Cómo comprar</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Elige tu guía</h3><p>Entra a la página del producto y revisa qué incluye antes de decidir.</p></div>
+      <div class="step"><span class="n">2</span><h3>Paga en Hotmart</h3><p>El pago se procesa en la plataforma segura de Hotmart, con tarjeta u otros métodos según tu país.</p></div>
+      <div class="step"><span class="n">3</span><h3>Descarga al instante</h3><p>Recibes el acceso en tu correo y en tu cuenta de Hotmart apenas se confirma el pago.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band close">
+  <div class="in">
+    <h2>¿No encuentras lo que buscas? Cuéntanos qué tema te gustaría ver.</h2>
+    <a class="btn" href="mailto:hola@simpleingenio.com">Escríbenos: hola@simpleingenio.com</a>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <div>
+      <a class="logo" href="#inicio">
+        <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#fdf5e6"/><path d="M9 19.5c1.3 1.4 3.4 2.2 5.7 2.2 3 0 5-1.5 5-3.7 0-4.8-10-2.6-10-7.3 0-2.1 2-3.6 4.8-3.6 2 0 3.8.7 5 1.9" fill="none" stroke="#04524b" stroke-width="2.6" stroke-linecap="round"/><path d="M22 4l1.2 3 3 1.2-3 1.2L22 12.4l-1.2-3-3-1.2 3-1.2z" fill="#ff8200"/></svg>
+        Simple Ingenio
+      </a>
+      <p>Grandes ideas para tu día a día.</p>
+    </div>
+    <div><h4>Temas</h4><ul id="fnich"></ul></div>
+    <div><h4>Ayuda</h4><ul><li><a href="#como">Cómo comprar</a></li><li><a href="https://help.hotmart.com/es">Soporte de compras (Hotmart)</a></li><li><a href="mailto:hola@simpleingenio.com">Contacto</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="https://simpleingenio.com/terminos">Términos y condiciones</a></li><li><a href="https://simpleingenio.com/privacidad">Política de privacidad</a></li><li><a href="https://simpleingenio.com/reembolsos">Reembolsos</a></li></ul></div>
+  </div>
+  <div class="in legal"><span>© 2026 Simple Ingenio. Todos los derechos reservados.</span><span>simpleingenio.com</span></div>
+</footer>
+
+<script src="assets/utm.js" defer></script>
+<script>
+{
+/* ===== Temas (nichos) ===== */
+const NICHOS = [
+  {id:'ia', name:'Inteligencia artificial', short:'IA', color:'#04524b', ink:'#fff', desc:'Usa la IA para trabajar y aprender mejor.'},
+  {id:'productividad', name:'Productividad', short:'Productividad', color:'#ff8200', ink:'#1a0f00', desc:'Organiza tu tiempo sin complicarte.'},
+  {id:'gastronomia', name:'Gastronomía', short:'Gastronomía', color:'#f2b705', ink:'#1a1400', desc:'Cocina rico, rápido y con lo que tienes.'},
+  {id:'emprendimiento', name:'Emprendimiento', short:'Emprendimiento', color:'#8a3b2a', ink:'#fff', desc:'Da los primeros pasos con tu negocio.'},
+  {id:'finanzas', name:'Finanzas personales', short:'Finanzas', color:'#2f8f5b', ink:'#fff', desc:'Ordena tu dinero y planifica mejor.'}
+];
+
+/* ===== Productos: agrega o edita aquí. url = página de venta en simpleingenio.com ===== */
+const PRODUCTOS = [
+  {nicho:'ia', titulo:'Prompts que funcionan', tipo:'Guía PDF · 48 págs.', desc:'Fórmulas listas para pedirle a la IA exactamente lo que necesitas.', precio:7, antes:15, url:'https://simpleingenio.com/prompts-que-funcionan', destacado:true},
+  {nicho:'ia', titulo:'IA para tu negocio en 7 días', tipo:'Ebook · 62 págs.', desc:'Un plan corto para automatizar tareas repetitivas con herramientas gratuitas.', precio:9, url:'https://simpleingenio.com/ia-para-tu-negocio'},
+  {nicho:'productividad', titulo:'Planificador semanal simple', tipo:'Plantilla PDF + Notion', desc:'Una página por semana para decidir qué importa y cumplirlo.', precio:5, url:'https://simpleingenio.com/planificador-semanal', destacado:true},
+  {nicho:'productividad', titulo:'El método de los 30 minutos', tipo:'Ebook · 40 págs.', desc:'Avanza en tus pendientes grandes con bloques cortos y constantes.', precio:6, url:'https://simpleingenio.com/metodo-30-minutos'},
+  {nicho:'gastronomia', titulo:'Cocina la semana en 2 horas', tipo:'Ebook + lista de compras', desc:'Menús semanales, compras y preparación por adelantado.', precio:6, antes:12, url:'https://simpleingenio.com/cocina-la-semana', destacado:true},
+  {nicho:'gastronomia', titulo:'Recetas de 15 minutos', tipo:'Recetario · 50 recetas', desc:'Platos caseros con ingredientes fáciles de encontrar.', precio:5, url:'https://simpleingenio.com/recetas-15-minutos'},
+  {nicho:'emprendimiento', titulo:'Tu primer producto digital', tipo:'Guía PDF · 56 págs.', desc:'De la idea a la primera venta, paso a paso.', precio:9, url:'https://simpleingenio.com/primer-producto-digital'},
+  {nicho:'finanzas', titulo:'Presupuesto sin estrés', tipo:'Plantilla Excel + Sheets', desc:'Registra ingresos y gastos en 10 minutos al mes.', precio:5, url:'https://simpleingenio.com/presupuesto-sin-estres'},
+  {nicho:'finanzas', titulo:'Deudas bajo control', tipo:'Ebook · 44 págs.', desc:'Un plan claro para salir de deudas y no volver a caer.', precio:7, url:'https://simpleingenio.com/deudas-bajo-control'}
+];
+
+const ICONS = {
+  ia:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="10" fill="currentColor"/><path d="M50 8v12M50 80v12M8 50h12M80 50h12M20 20l9 9M71 71l9 9M80 20l-9 9M29 71l-9 9" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>',
+  productividad:'<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="34" fill="none" stroke="currentColor" stroke-width="5"/><path d="M50 32v22l14 10M42 12h16" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></svg>',
+  gastronomia:'<svg viewBox="0 0 100 100"><path d="M14 52h72a36 30 0 0 1-72 0z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M38 40c0-8 8-8 8-16M54 40c0-8 8-8 8-16" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></svg>',
+  emprendimiento:'<svg viewBox="0 0 100 100"><path d="M50 10c16 10 22 30 16 52H34C28 40 34 20 50 10z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="38" r="7" fill="currentColor"/><path d="M34 62l-12 14 18-4M66 62l12 14-18-4M44 76l6 14 6-14" stroke="currentColor" stroke-width="5" stroke-linejoin="round" fill="none"/></svg>',
+  finanzas:'<svg viewBox="0 0 100 100"><path d="M12 84h76M22 84V60M40 84V48M58 84V54M76 84V30" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M18 44l22-16 16 8 26-20" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N = Object.fromEntries(NICHOS.map(n => [n.id, n]));
+const cover = p => { const n = N[p.nicho];
+  return `<div class="cover${n.ink !== '#fff' ? ' dark' : ''}" style="background:${n.color}">
+    <span class="k">${esc(n.short)}</span>
+    <span class="t">${esc(p.titulo)}</span>
+    <span class="si">Simple Ingenio</span>${ICONS[p.nicho]}</div>`; };
+
+/* portadas del hero */
+const hero = document.getElementById('hero-covers');
+hero.insertAdjacentHTML('afterbegin', PRODUCTOS.filter(p => p.destacado).slice(0,3).map(cover).join(''));
+
+/* filtros */
+let filtro = 'todos';
+const chips = document.getElementById('chips');
+const count = id => PRODUCTOS.filter(p => id === 'todos' || p.nicho === id).length;
+const drawChips = () => chips.innerHTML = [{id:'todos', short:'Todos'}, ...NICHOS].map(n =>
+  `<button class="chip" type="button" data-n="${n.id}" aria-pressed="${n.id === filtro}">${esc(n.short)}<b>${count(n.id)}</b></button>`).join('');
+
+const q = document.getElementById('q');
+const grid = document.getElementById('grid');
+const fmt = v => 'US$' + v;
+const draw = () => {
+  const t = q.value.trim().toLowerCase();
+  const list = PRODUCTOS.filter(p => (filtro === 'todos' || p.nicho === filtro) &&
+    (!t || (p.titulo + ' ' + p.desc + ' ' + N[p.nicho].name).toLowerCase().includes(t)));
+  grid.innerHTML = list.length ? list.map(p => `<a class="prod" href="${esc(p.url)}">
+      ${cover(p)}
+      <h3>${esc(p.titulo)}</h3>
+      <span class="tag">${esc(p.tipo)}</span>
+      <p>${esc(p.desc)}</p>
+      <div class="meta"><span class="price">${fmt(p.precio)}${p.antes ? `<s>${fmt(p.antes)}</s>` : ''}</span><span class="go">Ver página →</span></div>
+    </a>`).join('') : '<div class="empty">No hay productos con ese criterio todavía.</div>';
+};
+const setFiltro = id => { filtro = id; drawChips(); draw(); };
+chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setFiltro(b.dataset.n); });
+q.addEventListener('input', draw);
+
+/* tarjetas de temas */
+document.getElementById('nrow').innerHTML = NICHOS.map(n => `<button class="niche" type="button" data-n="${n.id}">
+  <i style="background:${n.color};color:${n.ink}">${ICONS[n.id].replace('<svg', '<svg width="26" height="26"')}</i>
+  <strong>${esc(n.name)}</strong><span>${esc(n.desc)}</span><span>${count(n.id)} productos</span></button>`).join('');
+document.getElementById('nrow').addEventListener('click', e => { const b = e.target.closest('.niche'); if (!b) return;
+  setFiltro(b.dataset.n); document.getElementById('catalogo').scrollIntoView(); });
+document.getElementById('fnich').innerHTML = NICHOS.map(n => `<li><a href="#catalogo" data-n="${n.id}">${esc(n.name)}</a></li>`).join('');
+document.getElementById('fnich').addEventListener('click', e => { const a = e.target.closest('a'); if (a) setFiltro(a.dataset.n); });
+
+drawChips(); draw();
+}
+</script>
+</body>
+</html>
