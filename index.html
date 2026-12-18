@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simple Ingenio · Grandes ideas para tu día a día</title>
-<meta name="description" content="Guías, ebooks y plantillas prácticas para resolver problemas cotidianos: IA, productividad, cocina, emprendimiento y finanzas personales.">
+<meta name="description" content="Guías, libros digitales y plantillas prácticas para resolver problemas cotidianos: IA y productividad.">
 <link rel="icon" type="image/webp" href="assets/logo.webp">
 <meta property="og:title" content="Simple Ingenio · Grandes ideas para tu día a día">
-<meta property="og:description" content="Guías, ebooks y plantillas prácticas en español, directas al punto y a precio accesible.">
+<meta property="og:description" content="Guías, libros digitales y plantillas prácticas en español, directas al punto y a precio accesible.">
 <meta property="og:image" content="assets/banner.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ nav ul a:hover{opacity:1;text-decoration:underline}
 .facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
 .stack3{position:relative;height:clamp(300px,36vw,440px)}
 .stack3 .cover{position:absolute;width:52%;top:50%;left:50%;box-shadow:0 30px 50px -18px rgba(0,0,0,.55)}
-.stack3 .cover:nth-child(1){transform:translate(-105%,-46%) rotate(-9deg)}
+.stack3 .cover:nth-child(1){transform:translate(-50%,-50%) rotate(-6deg)}
 .stack3 .cover:nth-child(2){transform:translate(-50%,-54%) rotate(1deg);z-index:2}
 .stack3 .cover:nth-child(3){transform:translate(0%,-44%) rotate(10deg)}
 .floor{position:absolute;left:8%;right:8%;bottom:4%;height:18px;border-radius:50%;background:rgba(0,0,0,.25);filter:blur(6px)}
@@ -147,7 +147,7 @@ footer .logo{color:#fdf5e6;margin-bottom:10px}
     <div>
       <span class="eyebrow">Grandes ideas para tu día a día</span>
       <h1>Guías prácticas para resolver lo cotidiano</h1>
-      <p class="sub">Ebooks, plantillas y recursos descargables sobre inteligencia artificial, productividad, cocina, emprendimiento y finanzas personales. Directos al punto y a precio accesible.</p>
+      <p class="sub">Libros digitales, plantillas y recursos descargables para trabajar mejor con inteligencia artificial. Directos al punto y a precio accesible.</p>
       <div class="cta">
         <a class="btn accent" href="#catalogo">Explorar el catálogo</a>
         <a class="btn ghost" href="#nichos">Elegir por tema</a>
@@ -167,7 +167,7 @@ footer .logo{color:#fdf5e6;margin-bottom:10px}
     <div class="head">
       <div>
         <h2>Catálogo</h2>
-        <p class="lead">Cada producto tiene su propia página con el detalle del contenido, vista previa y botón de compra.</p>
+        <p class="lead">Cada producto tiene su propia página con el detalle del contenido, bonos y precio.</p>
       </div>
     </div>
     <div class="tools">
@@ -175,7 +175,7 @@ footer .logo{color:#fdf5e6;margin-bottom:10px}
       <input id="q" type="search" placeholder="Buscar un producto" aria-label="Buscar un producto">
     </div>
     <div class="grid" id="grid"></div>
-    <p class="note">Productos, precios y enlaces de ejemplo. Se reemplazan editando la lista PRODUCTOS al final de este archivo.</p>
+
   </div>
 </section>
 
@@ -228,23 +228,12 @@ footer .logo{color:#fdf5e6;margin-bottom:10px}
 /* ===== Temas (nichos) ===== */
 const NICHOS = [
   {id:'ia', name:'Inteligencia artificial', short:'IA', color:'#04524b', ink:'#fff', desc:'Usa la IA para trabajar y aprender mejor.'},
-  {id:'productividad', name:'Productividad', short:'Productividad', color:'#ff8200', ink:'#1a0f00', desc:'Organiza tu tiempo sin complicarte.'},
-  {id:'gastronomia', name:'Gastronomía', short:'Gastronomía', color:'#f2b705', ink:'#1a1400', desc:'Cocina rico, rápido y con lo que tienes.'},
-  {id:'emprendimiento', name:'Emprendimiento', short:'Emprendimiento', color:'#8a3b2a', ink:'#fff', desc:'Da los primeros pasos con tu negocio.'},
-  {id:'finanzas', name:'Finanzas personales', short:'Finanzas', color:'#2f8f5b', ink:'#fff', desc:'Ordena tu dinero y planifica mejor.'}
+
 ];
 
 /* ===== Productos: agrega o edita aquí. url = página de venta en simpleingenio.com ===== */
 const PRODUCTOS = [
-  {nicho:'ia', titulo:'Prompts que funcionan', tipo:'Guía PDF · 48 págs.', desc:'Fórmulas listas para pedirle a la IA exactamente lo que necesitas.', precio:7, antes:15, url:'https://simpleingenio.com/prompts-que-funcionan', destacado:true},
-  {nicho:'ia', titulo:'IA para tu negocio en 7 días', tipo:'Ebook · 62 págs.', desc:'Un plan corto para automatizar tareas repetitivas con herramientas gratuitas.', precio:9, url:'https://simpleingenio.com/ia-para-tu-negocio'},
-  {nicho:'productividad', titulo:'Planificador semanal simple', tipo:'Plantilla PDF + Notion', desc:'Una página por semana para decidir qué importa y cumplirlo.', precio:5, url:'https://simpleingenio.com/planificador-semanal', destacado:true},
-  {nicho:'productividad', titulo:'El método de los 30 minutos', tipo:'Ebook · 40 págs.', desc:'Avanza en tus pendientes grandes con bloques cortos y constantes.', precio:6, url:'https://simpleingenio.com/metodo-30-minutos'},
-  {nicho:'gastronomia', titulo:'Cocina la semana en 2 horas', tipo:'Ebook + lista de compras', desc:'Menús semanales, compras y preparación por adelantado.', precio:6, antes:12, url:'https://simpleingenio.com/cocina-la-semana', destacado:true},
-  {nicho:'gastronomia', titulo:'Recetas de 15 minutos', tipo:'Recetario · 50 recetas', desc:'Platos caseros con ingredientes fáciles de encontrar.', precio:5, url:'https://simpleingenio.com/recetas-15-minutos'},
-  {nicho:'emprendimiento', titulo:'Tu primer producto digital', tipo:'Guía PDF · 56 págs.', desc:'De la idea a la primera venta, paso a paso.', precio:9, url:'https://simpleingenio.com/primer-producto-digital'},
-  {nicho:'finanzas', titulo:'Presupuesto sin estrés', tipo:'Plantilla Excel + Sheets', desc:'Registra ingresos y gastos en 10 minutos al mes.', precio:5, url:'https://simpleingenio.com/presupuesto-sin-estres'},
-  {nicho:'finanzas', titulo:'Deudas bajo control', tipo:'Ebook · 44 págs.', desc:'Un plan claro para salir de deudas y no volver a caer.', precio:7, url:'https://simpleingenio.com/deudas-bajo-control'}
+  {nicho:'ia', titulo:'De Problemas a Sistemas', tipo:'Libro digital en PDF + 3 bonos', desc:'Convierte tareas repetitivas en sistemas de trabajo reutilizables con inteligencia artificial.', precio:9.99, destacado:true, url:'de-problemas-a-sistemas/index.html'}
 ];
 
 const ICONS = {
@@ -276,7 +265,7 @@ const drawChips = () => chips.innerHTML = [{id:'todos', short:'Todos'}, ...NICHO
 
 const q = document.getElementById('q');
 const grid = document.getElementById('grid');
-const fmt = v => 'US$' + v;
+const fmt = v => 'USD $' + v;
 const draw = () => {
   const t = q.value.trim().toLowerCase();
   const list = PRODUCTOS.filter(p => (filtro === 'todos' || p.nicho === filtro) &&
@@ -296,7 +285,7 @@ q.addEventListener('input', draw);
 /* tarjetas de temas */
 document.getElementById('nrow').innerHTML = NICHOS.map(n => `<button class="niche" type="button" data-n="${n.id}">
   <i style="background:${n.color};color:${n.ink}">${ICONS[n.id].replace('<svg', '<svg width="26" height="26"')}</i>
-  <strong>${esc(n.name)}</strong><span>${esc(n.desc)}</span><span>${count(n.id)} productos</span></button>`).join('');
+  <strong>${esc(n.name)}</strong><span>${esc(n.desc)}</span><span>${count(n.id)} producto</span></button>`).join('');
 document.getElementById('nrow').addEventListener('click', e => { const b = e.target.closest('.niche'); if (!b) return;
   setFiltro(b.dataset.n); document.getElementById('catalogo').scrollIntoView(); });
 document.getElementById('fnich').innerHTML = NICHOS.map(n => `<li><a href="#catalogo" data-n="${n.id}">${esc(n.name)}</a></li>`).join('');
