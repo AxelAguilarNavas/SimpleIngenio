@@ -53,7 +53,7 @@ Integrado en [assets/utm.js](assets/utm.js) y cargado desde `index.html`. Envía
 - `sistema`: `SimpleIngenio.com`.
 - Lee los cinco UTM de la URL de entrada; conserva la primera atribución (`utm_primera_visita`) y actualiza la última (`utm_ultima_visita`). Se guarda en `localStorage` (`si_utm_v1`).
 - Primera solicitud sin `contacto_id`; el flujo devuelve uno y se reutiliza en los siguientes eventos. Las solicitudes van en serie para no duplicar contactos.
-- Eventos válidos: `visita` (automático al cargar), `intento_agendar` y `cita_agendada`. Se pueden lanzar con `SITracking.track(evento, extra)`.
+- Eventos válidos: `visita` (automático al cargar), `click_compra` (automático al pulsar un enlace de pago, ver [instrucciones](README.md#seguimiento-utm)), `intento_agendar` y `cita_agendada`. Se pueden lanzar con `SITracking.track(evento, extra)`.
 - Sin reintentos (repetir una solicitud puede duplicar el evento). `cita_agendada` activa un WhatsApp a un suscriptor fijo del flujo: verificar el destinatario antes de usarlo.
 - Paso de UTM: al hacer clic (o copiar el enlace), los enlaces hacia `simpleingenio.com` y Hotmart (páginas de venta y checkout, excepto `help.hotmart.com`) reciben la última atribución como parámetros `utm_*`. Si el enlace ya trae UTM propios, se respetan sin mezclar campañas.
 - Privacidad: en `pagina` solo se envía origen y ruta, sin parámetros de la URL; el flujo guarda el cuerpo completo en «Payload crudo JSON».

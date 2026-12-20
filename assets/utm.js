@@ -14,6 +14,7 @@
  *      SITracking.track('intento_agendar') · SITracking.track('cita_agendada', {cal_fecha_cita, ...})
  */
 (() => {
+  if (window.SITracking || !/^(www\.)?simpleingenio\.com$/.test(location.hostname)) return;
   const ENDPOINT = 'https://n8n.srv902776.hstgr.cloud/webhook/utm-tracking';
   const SISTEMA = 'SimpleIngenio.com';
   const STORAGE_KEY = 'si_utm_v1';
@@ -58,6 +59,8 @@
 
   /* ---------- envío ---------- */
   const send = async (evento, extra) => {
+    // No crear un contacto huérfano si la visita falló.
+    if (evento === 'click_compra' && !state.cid) return;
     const body = {
       sistema: SISTEMA,
       evento,
@@ -110,9 +113,33 @@
   };
 
   /* Los enlaces se generan dinámicamente: se completan justo antes de abrirlos o copiarlos. */
+  const compra = a => (a.protocol === 'https:' &&
+    (a.hostname === 'pay.hotmart.com' || a.hasAttribute('data-compra')));
   const prepara = e => {
     const a = e.target.closest && e.target.closest('a[href]');
-    if (a) { const h = decorate(a.getAttribute('href')); if (h !== a.getAttribute('href')) a.setAttribute('href', h); }
+    if (!a) return;
+    const href = a.getAttribute('href');
+    const destino = decorate(href);
+    if (destino !== href) a.setAttribute('href', destino);
+    if (e.defaultPrevented || !compra(a) ||
+        !((e.type === 'click' && e.button === 0) || (e.type === 'auxclick' && e.button === 1))) return;
+
+    const posicion = Array.from(document.querySelectorAll('a[href]')).filter(compra).indexOf(a) + 1;
+    const extra = {
+      producto_id: a.dataset.producto || document.documentElement.dataset.producto || location.pathname,
+      boton: a.dataset.compra || 'comprar_' + posicion,
+      posicion
+    };
+    const esperaId = !state.cid;
+    const envio = track('click_compra', extra);
+    // En la primera visita, dar tiempo a recibir el ID sin bloquear el pago si falla la red.
+    if (esperaId && e.cancelable && e.type === 'click' && (!a.target || a.target === '_self') &&
+        !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      const url = a.href;
+      Promise.race([envio, new Promise(resolve => setTimeout(resolve, 900))])
+        .then(() => location.assign(url));
+    }
   };
   for (const ev of ['click', 'auxclick', 'contextmenu']) document.addEventListener(ev, prepara, true);
 

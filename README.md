@@ -38,7 +38,13 @@ Los productos y temas están en las listas `PRODUCTOS` y `NICHOS`, al final de `
 - Añade la última atribución a los enlaces hacia `simpleingenio.com` y Hotmart.
 - Otros eventos: `SITracking.track('intento_agendar')` y `SITracking.track('cita_agendada', {...})`.
 
-Pendiente: permitir el origen de `simpleingenio.com` en CORS del nodo Webhook de n8n.
+### Cada nuevo producto
+
+1. Importar una vez `<script defer src="/assets/utm.js"></script>` en todas las páginas públicas. Si hay CSP, permitir la conexión al webhook. El script solo opera en el dominio de producción y www.
+2. Definir el código del producto en `<html data-producto="DPV-P001">` o en el enlace si hay varios productos. Reemplazar el ejemplo por el ID real. Los enlaces HTTPS a pay.hotmart.com se detectan automáticamente. Para otras pasarelas marcar el enlace directo al pago con `data-compra="oferta_final"`. Usar nombres estables y distintos para identificar botones. Excluir navegación, ayuda y descargas.
+3. El script registra `click_compra` una vez por clic principal o central y conserva los UTM. Evitar manejadores adicionales. En Airtable, revisar `producto_id`, `boton` y `posicion` en el JSON del evento. La posición empieza en 1 según el orden de los enlaces de pago del documento.
+4. Probar con `utm_source=prueba_meta` y una campaña de prueba única. Verificar una visita, un clic y un solo contacto con el mismo ID y los UTM esperados. Excluir las pruebas del análisis. Este evento mide intención, no confirma pagos.
+5. El ID depende del almacenamiento del navegador y del origen. Si el primer registro falla, se omite el clic sin ID para evitar contactos duplicados. El pago sigue disponible.
 
 ## Identidad visual
 
