@@ -68,3 +68,7 @@ Integrado en [assets/utm.js](assets/utm.js) y cargado desde `index.html`. Envía
 
 - `index.html`: página de inicio de ejemplo con catálogo filtrable por nicho. Los 9 productos, precios y enlaces son de muestra y se editan en la lista `PRODUCTOS` al final del archivo.
 - Pagos previstos mediante Hotmart (según el ejemplo de la página de inicio).
+
+## Regla para cada nuevo producto
+
+Todas las páginas públicas de Simple Ingenio, incluidas sus variantes, deben cargar el píxel 1811194633327085 una vez y registrar un PageView por carga. Seguir la comprobación de publicación del README. Mantener los materiales privados y descargables fuera del seguimiento.

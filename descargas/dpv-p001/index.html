@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' https://www.facebook.com; script-src 'self' 'sha256-+q7JyZAfjG8TOvYFpWlZju2iWWEGVsxUVRchDVkMhtY=' https://connect.facebook.net; connect-src https://www.facebook.com https://connect.facebook.net; base-uri 'none'; form-action 'none'">
 <title>Acceso a tus descargas | Simple Ingenio</title>
 <link rel="icon" href="../../assets/logo.webp">
 <style>
@@ -27,8 +27,27 @@ aside{margin-top:22px;border-left:4px solid #ff8200;background:#fdf5e6;padding:1
 footer{padding:18px 0;font-size:15px}
 </style>
 <script defer src="acceso.js"></script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1811194633327085');
+fbq('track', 'PageView');
+</script>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1811194633327085&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
 <main>
 <header><img alt="" src="../../assets/logo.webp">Simple Ingenio</header>
 <article>
