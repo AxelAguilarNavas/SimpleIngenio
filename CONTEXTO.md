@@ -71,4 +71,4 @@ Integrado en [assets/utm.js](assets/utm.js) y cargado desde `index.html`. Envía
 
 ## Regla para cada nuevo producto
 
-Todas las páginas públicas de Simple Ingenio, incluidas sus variantes, deben cargar el píxel 1811194633327085 una vez y registrar un PageView por carga. Seguir la comprobación de publicación del README. Mantener los materiales privados y descargables fuera del seguimiento.
+Toda página pública de Simple Ingenio debe cargar una vez [assets/meta-pixel.js](assets/meta-pixel.js) y conservar el respaldo HTML sin JavaScript. Seguir la verificación del README. Excluir archivos privados y descargables.

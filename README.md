@@ -50,4 +50,4 @@ Verde azulado `#04524b`, naranja `#ff8200` y crema `#fdf5e6`. Tipografías: Plus
 
 ## Publicar páginas de productos
 
-En cada página pública nueva o duplicada, incluidas variantes A/B, integrar una sola vez el píxel de Meta 1811194633327085 con PageView. Tomar como modelo el script de la cabecera y el bloque noscript al inicio del cuerpo de `index.html`. Conservar el seguimiento UTM. Verificar las solicitudes en el dominio y comprobar que una recarga produzca un solo evento. En la bóveda, consultar «07 - Sitio web / Meta Pixel - Simple Ingenio.md» y ejecutar `python3 ../verificar_pixel.py` desde la raíz del repositorio.
+En toda página pública o variante, importar una vez [assets/meta-pixel.js](assets/meta-pixel.js) con `defer` en la cabecera. Ajustar la ruta relativa al nivel de la página y copiar solo el bloque `noscript` del cuerpo de la portada. La lógica se mantiene exclusivamente en el archivo compartido. Si cambia el ID, ejecutar `python3 ../verificar_pixel.py --sincronizar` desde la raíz del repositorio en la bóveda. Antes de publicar, ejecutar `python3 ../verificar_pixel.py` y comprobar un PageView por carga sin alterar el seguimiento UTM.
