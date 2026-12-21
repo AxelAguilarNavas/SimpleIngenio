@@ -11,7 +11,7 @@ El contexto completo del proyecto está en [CONTEXTO.md](CONTEXTO.md).
 | Archivo | Descripción |
 |---|---|
 | `index.html` | Página de inicio con catálogo filtrable por tema, buscador y secciones de compra. HTML, CSS y JS puro, sin dependencias. |
-| `assets/utm.js` | Seguimiento UTM hacia n8n/Airtable y paso de UTM a los enlaces de venta. |
+| `assets/utm-v2.js` | Seguimiento UTM hacia n8n/Airtable y paso de UTM a los enlaces de venta. |
 | `assets/logo.webp`, `assets/banner.webp` | Logo (también favicon) y banner de la marca. |
 | `CONTEXTO.md` | Contexto del proyecto, decisiones técnicas y estado actual. |
 
@@ -23,7 +23,7 @@ No requiere instalación. Abre `index.html` en el navegador o sirve la carpeta:
 python3 -m http.server 8000
 ```
 
-> Al abrir la página se envía un evento `visita` al webhook de producción de n8n, que crea datos reales. Para pruebas aisladas, cambia `ENDPOINT` en `assets/utm.js`.
+> Al abrir la página se envía un evento `visita` al webhook de producción de n8n, que crea datos reales. Para pruebas aisladas intercepta las solicitudes o configura data-webhook en una copia y ajusta su CSP. Utiliza el servidor local para resolver las rutas absolutas.
 
 ## Editar el catálogo
 
@@ -31,20 +31,12 @@ Los productos y temas están en las listas `PRODUCTOS` y `NICHOS`, al final de `
 
 ## Seguimiento UTM
 
-`assets/utm.js` registra visitas en el flujo de n8n «UTM - Tracking a Airtable»:
+En el catálogo y las variantes A y B, mantener en la cabecera la CSP después de charset, seguida de `/assets/utm-migracion.js`, `/assets/utm-v2.js?v=2.0.0` (ambos síncronos), `/assets/utm-enlaces.js` y el píxel compartido (ambos con defer). Copiar las etiquetas de una página vigente. Recalcular en script-src el SHA-256 en base64 del contenido exacto de cada script en línea al editarlo. No habilitar scripts en línea globalmente.
 
-- Lee los UTM de la URL, conserva la primera atribución y actualiza la última (guardadas en `localStorage`).
-- Envía `visita` al cargar y reutiliza el `contacto_id` que devuelve el flujo.
-- Añade la última atribución a los enlaces hacia `simpleingenio.com` y Hotmart.
-- Otros eventos: `SITracking.track('intento_agendar')` y `SITracking.track('cita_agendada', {...})`.
-
-### Cada nuevo producto
-
-1. Importar una vez `<script defer src="/assets/utm.js"></script>` en todas las páginas públicas. Si hay CSP, permitir la conexión al webhook. El script solo opera en el dominio de producción y www.
-2. Definir el código del producto en `<html data-producto="DPV-P001">` o en el enlace si hay varios productos. Reemplazar el ejemplo por el ID real. Los enlaces HTTPS a pay.hotmart.com se detectan automáticamente. Para otras pasarelas marcar el enlace directo al pago con `data-compra="oferta_final"`. Usar nombres estables y distintos para identificar botones. Excluir navegación, ayuda y descargas.
-3. El script registra `click_compra` una vez por clic principal o central y conserva los UTM. Evitar manejadores adicionales. En Airtable, revisar `producto_id`, `boton` y `posicion` en el JSON del evento. La posición empieza en 1 según el orden de los enlaces de pago del documento.
-4. Probar con `utm_source=prueba_meta` y una campaña de prueba única. Verificar una visita, un clic y un solo contacto con el mismo ID y los UTM esperados. Excluir las pruebas del análisis. Este evento mide intención, no confirma pagos.
-5. El ID depende del almacenamiento del navegador y del origen. Si el primer registro falla, se omite el clic sin ID para evitar contactos duplicados. El pago sigue disponible.
+- Conservar V2 sin cambios. La migración conserva campañas de si_utm_v1 sin importar cid. La coordinación de pestañas depende del bloqueo, las claves y la sesión de 30 minutos de V2 2.0.0. Revalidarla al actualizar. Los reintentos se deduplican en el receptor por evento_id.
+- El catálogo registra clic. En cada enlace directo a pago usar `data-utm-evento="click_compra" data-utm-producto="DPV-P001" data-utm-boton="comprar_1" data-utm-posicion="1"`, adaptando producto y número. Evitar manejadores de seguimiento adicionales. La intención de compra no confirma pagos.
+- El adaptador propaga las UTM vigentes al sitio y a Hotmart, respeta campañas propias y excluye ayuda. Evitar datos sensibles en URL y fragmentos. La entrega se realiza en Hotmart.
+- Probar en copia aislada con webhook simulado y pagos interceptados. Para una prueba autorizada del receptor usar data-prueba="true" y data-lote="si-qa-<UUID>" en la etiqueta V2 de la copia. Verificar ok:true, contacto, visita, clic, campaña, posiciones y ausencia de duplicados por evento_id. Excluir los lotes de prueba. No publicar esas etiquetas.
 
 ## Identidad visual
 

@@ -48,15 +48,7 @@ manteniendo la identidad general de Simple Ingenio.
 
 ## Seguimiento UTM
 
-Integrado en [assets/utm.js](assets/utm.js) y cargado desde `index.html`. Envía eventos al flujo de n8n «UTM - Tracking a Airtable» (`POST https://n8n.srv902776.hstgr.cloud/webhook/utm-tracking`, JSON en la raíz), que los guarda en las tablas **Eventos UTM** y **Contactos** de Airtable.
-
-- `sistema`: `SimpleIngenio.com`.
-- Lee los cinco UTM de la URL de entrada; conserva la primera atribución (`utm_primera_visita`) y actualiza la última (`utm_ultima_visita`). Se guarda en `localStorage` (`si_utm_v1`).
-- Primera solicitud sin `contacto_id`; el flujo devuelve uno y se reutiliza en los siguientes eventos. Las solicitudes van en serie para no duplicar contactos.
-- Eventos válidos: `visita` (automático al cargar), `click_compra` (automático al pulsar un enlace de pago, ver [instrucciones](README.md#seguimiento-utm)), `intento_agendar` y `cita_agendada`. Se pueden lanzar con `SITracking.track(evento, extra)`.
-- Sin reintentos (repetir una solicitud puede duplicar el evento). `cita_agendada` activa un WhatsApp a un suscriptor fijo del flujo: verificar el destinatario antes de usarlo.
-- Paso de UTM: al hacer clic (o copiar el enlace), los enlaces hacia `simpleingenio.com` y Hotmart (páginas de venta y checkout, excepto `help.hotmart.com`) reciben la última atribución como parámetros `utm_*`. Si el enlace ya trae UTM propios, se respetan sin mezclar campañas.
-- Privacidad: en `pagina` solo se envía origen y ruta, sin parámetros de la URL; el flujo guarda el cuerpo completo en «Payload crudo JSON».
+El catálogo y las dos páginas de venta usan [UTM V2](assets/utm-v2.js) con migración, coordinación entre pestañas y propagación de campañas. El receptor es n8n y el destino es Airtable. Ver [integración, CSP y pruebas](README.md#seguimiento-utm).
 
 ## Identidad de marca (referencia visual)
 
@@ -67,7 +59,7 @@ Integrado en [assets/utm.js](assets/utm.js) y cargado desde `index.html`. Envía
 ## Estado actual
 
 - `index.html`: página de inicio de ejemplo con catálogo filtrable por nicho. Los 9 productos, precios y enlaces son de muestra y se editan en la lista `PRODUCTOS` al final del archivo.
-- Pagos previstos mediante Hotmart (según el ejemplo de la página de inicio).
+- Compra y entrega mediante Hotmart. Las dos variantes de venta tienen 6 y 7 enlaces de compra.
 
 ## Regla para cada nuevo producto
 
