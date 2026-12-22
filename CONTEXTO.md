@@ -63,4 +63,4 @@ El catálogo y las dos páginas de venta usan [UTM V2](assets/utm-v2.js) con mig
 
 ## Regla para cada nuevo producto
 
-Toda página pública de Simple Ingenio debe cargar una vez [assets/meta-pixel.js](assets/meta-pixel.js) y conservar el respaldo HTML sin JavaScript. Seguir la verificación del README. Excluir archivos privados y descargables.
+Toda página pública de Simple Ingenio debe cargar una vez [assets/meta-pixel.js](assets/meta-pixel.js) y conservar el respaldo HTML sin JavaScript. En páginas de producto, declarar `data-producto` con el mismo ID que sus `data-utm-producto`. Seguir la verificación del README. Excluir archivos privados y descargables.

@@ -48,4 +48,13 @@ Verde azulado `#04524b`, naranja `#ff8200` y crema `#fdf5e6`. Tipografías: Plus
 
 ## Publicar páginas de productos
 
-En toda página pública o variante, importar una vez [assets/meta-pixel.js](assets/meta-pixel.js) con `defer` en la cabecera. Ajustar la ruta relativa al nivel de la página y copiar solo el bloque `noscript` del cuerpo de la portada. La lógica se mantiene exclusivamente en el archivo compartido. Si cambia el ID, ejecutar `python3 ../verificar_pixel.py --sincronizar` desde la raíz del repositorio en la bóveda. Antes de publicar, ejecutar `python3 ../verificar_pixel.py` y comprobar un PageView por carga sin alterar el seguimiento UTM.
+En toda página pública o variante, importar una vez [assets/meta-pixel.js](assets/meta-pixel.js) (v3.0.0) con `defer` en la cabecera, sin `async` ni `type="module"`. Ajustar la ruta relativa al nivel de la página, agregar `?v=3.0.0` y copiar solo el bloque `noscript` del cuerpo de la portada. La lógica se mantiene exclusivamente en el archivo compartido.
+
+- Página general: `<script defer src="assets/meta-pixel.js?v=3.0.0"></script>`.
+- Página de producto: igual, con `data-producto="DPV-P001"` (el mismo ID de sus `data-utm-producto`). Envía `PageView` y `ViewContent` con el producto.
+- Producto nuevo: una línea en `PRODUCTOS` dentro del archivo compartido y `data-producto` en su página. Cambio de precio: editar `valor` en `PRODUCTOS`.
+- Otro evento desde un `.js` del sitio: `window.SIPixel.track('Lead', { producto: 'DPV-P001' })`.
+- `InitiateCheckout`, `AddPaymentInfo` y `Purchase` los envía Hotmart; `SIPixel.track` los ignora. No enviarlos desde el sitio.
+- Al cambiar la versión del archivo, actualizar `?v=` en todas las páginas.
+
+Si cambia el ID, ejecutar `python3 ../verificar_pixel.py --sincronizar` desde la raíz del repositorio en la bóveda. Antes de publicar, ejecutar `python3 ../verificar_pixel.py` (comprueba ID, versión, ruta, `data-producto` frente a `data-utm-producto` y el `noscript`) y comprobar un PageView por carga, y un ViewContent en páginas de producto, sin alterar el seguimiento UTM.
