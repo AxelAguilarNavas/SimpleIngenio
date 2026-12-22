@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' https://connect.facebook.net 'sha256-cI0khvw/DEoS9doZkInzTMqNrmDsClrNGfQLFvlNxbk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.facebook.com; connect-src https://n8n.srv902776.hstgr.cloud/webhook/utm-tracking https://www.facebook.com https://connect.facebook.net; frame-src https://www.facebook.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' https://connect.facebook.net 'sha256-Lkx65YrmqD/Q5Fj+EE1IrDJMe05Ba55J2WmbbO4zsSo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.facebook.com; connect-src https://n8n.srv902776.hstgr.cloud/webhook/utm-tracking https://www.facebook.com https://connect.facebook.net; frame-src https://www.facebook.com">
 <script src="/assets/utm-migracion.js"></script>
 <script src="/assets/utm-v2.js?v=2.0.0"></script>
 <script defer src="/assets/utm-enlaces.js"></script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simple Ingenio · Grandes ideas para tu día a día</title>
-<meta name="description" content="Guías, libros digitales y plantillas prácticas para resolver problemas cotidianos: IA y productividad.">
+<meta name="description" content="Libros digitales, guías y plantillas prácticas en español: inteligencia artificial y desarrollo personal.">
 <link rel="icon" type="image/webp" href="assets/logo.webp">
 <meta property="og:title" content="Simple Ingenio · Grandes ideas para tu día a día">
 <meta property="og:description" content="Guías, libros digitales y plantillas prácticas en español, directas al punto y a precio accesible.">
@@ -71,6 +71,14 @@ nav ul a:hover{opacity:1;text-decoration:underline}
 .cover svg{position:absolute;right:-8%;bottom:-6%;width:72%;height:auto;opacity:.95}
 .cover .si{position:relative;font:700 11px/1 "Plus Jakarta Sans",sans-serif;opacity:.9}
 .cover.dark{color:#0c2a27}
+.cover.photo{aspect-ratio:1;padding:0;border-radius:8px}
+.cover.photo::before,.cover.photo::after{display:none}
+.cover.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.stack3 .cover.photo{width:62%}
+/* dos portadas: ambas visibles */
+.stack3 .cover.photo:nth-child(1):nth-last-child(3){width:58%;transform:translate(-82%,-54%) rotate(-5deg);z-index:3}
+.stack3 .cover.photo:nth-child(2):nth-last-child(2){width:58%;transform:translate(-18%,-44%) rotate(6deg)}
+@media(max-width:600px){#grid{grid-template-columns:1fr}}
 
 /* catalogue */
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
@@ -82,7 +90,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.06;margin:0}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip b{font-weight:600;opacity:.55;margin-left:6px}
 #q{margin-left:auto;min-height:44px;font-size:16px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,280px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,320px));gap:22px}
 .prod{display:flex;flex-direction:column;background:var(--card);border-radius:16px;padding:16px;text-decoration:none;transition:transform .2s}
 .prod:hover{transform:translateY(-4px)}
 .prod .cover{box-shadow:0 14px 26px -14px rgba(0,0,0,.45)}
@@ -158,7 +166,7 @@ src="https://www.facebook.com/tr?id=1811194633327085&ev=PageView&noscript=1"
     <div>
       <span class="eyebrow">Grandes ideas para tu día a día</span>
       <h1>Guías prácticas para resolver lo cotidiano</h1>
-      <p class="sub">Libros digitales, plantillas y recursos descargables para trabajar mejor con inteligencia artificial. Directos al punto y a precio accesible.</p>
+      <p class="sub">Libros digitales y recursos descargables para trabajar mejor con inteligencia artificial y observar tus hábitos. Directos al punto y a precio accesible.</p>
       <div class="cta">
         <a class="btn accent" href="#catalogo">Explorar el catálogo</a>
         <a class="btn ghost" href="#nichos">Elegir por tema</a>
@@ -238,12 +246,13 @@ src="https://www.facebook.com/tr?id=1811194633327085&ev=PageView&noscript=1"
 /* ===== Temas (nichos) ===== */
 const NICHOS = [
   {id:'ia', name:'Inteligencia artificial', short:'IA', color:'#04524b', ink:'#fff', desc:'Usa la IA para trabajar y aprender mejor.'},
-
+  {id:'desarrollo', name:'Desarrollo personal', short:'Desarrollo personal', color:'#0b2835', ink:'#fff', desc:'Observa tus rutinas y elige cómo seguir.'}
 ];
 
 /* ===== Productos: agrega o edita aquí. url = página de venta en simpleingenio.com ===== */
 const PRODUCTOS = [
-  {nicho:'ia', titulo:'De Problemas a Sistemas', tipo:'PDF y HTML interactivo + 5 bonos', desc:'Convierte tareas repetitivas en sistemas de trabajo reutilizables con inteligencia artificial.', precio:9.99, destacado:true, url:'de-problemas-a-sistemas-b/'}
+  {nicho:'desarrollo', titulo:'Rompe el piloto automático', tipo:'Libro ilustrado en PDF y HTML + 5 bonos', desc:'Reconoce el momento en que un hábito decide por ti y vuelve a elegir qué quieres hacer.', precio:9.99, destacado:true, img:'assets/portada-dpv-p002.jpg', url:'rompe-el-piloto-automatico/'},
+  {nicho:'ia', titulo:'De Problemas a Sistemas', tipo:'PDF y HTML interactivo + 5 bonos', desc:'Convierte tareas repetitivas en sistemas de trabajo reutilizables con inteligencia artificial.', precio:9.99, destacado:true, img:'assets/portada-dpv-p001.jpg', url:'de-problemas-a-sistemas-b/'}
 ];
 
 const ICONS = {
@@ -251,12 +260,14 @@ const ICONS = {
   productividad:'<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="34" fill="none" stroke="currentColor" stroke-width="5"/><path d="M50 32v22l14 10M42 12h16" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></svg>',
   gastronomia:'<svg viewBox="0 0 100 100"><path d="M14 52h72a36 30 0 0 1-72 0z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M38 40c0-8 8-8 8-16M54 40c0-8 8-8 8-16" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></svg>',
   emprendimiento:'<svg viewBox="0 0 100 100"><path d="M50 10c16 10 22 30 16 52H34C28 40 34 20 50 10z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="38" r="7" fill="currentColor"/><path d="M34 62l-12 14 18-4M66 62l12 14-18-4M44 76l6 14 6-14" stroke="currentColor" stroke-width="5" stroke-linejoin="round" fill="none"/></svg>',
+  desarrollo:'<svg viewBox="0 0 100 100"><path d="M50 84V44M50 56c-22 0-30-12-30-28 20 0 30 10 30 28zM50 48c0-18 10-30 30-30 0 18-8 30-30 30z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   finanzas:'<svg viewBox="0 0 100 100"><path d="M12 84h76M22 84V60M40 84V48M58 84V54M76 84V30" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M18 44l22-16 16 8 26-20" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
 };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const N = Object.fromEntries(NICHOS.map(n => [n.id, n]));
 const cover = p => { const n = N[p.nicho];
+  if (p.img) return `<div class="cover photo" style="background:${n.color}"><img src="${esc(p.img)}" alt="Portada de ${esc(p.titulo)}" width="640" height="640"></div>`;
   return `<div class="cover${n.ink !== '#fff' ? ' dark' : ''}" style="background:${n.color}">
     <span class="k">${esc(n.short)}</span>
     <span class="t">${esc(p.titulo)}</span>
@@ -295,7 +306,7 @@ q.addEventListener('input', draw);
 /* tarjetas de temas */
 document.getElementById('nrow').innerHTML = NICHOS.map(n => `<button class="niche" type="button" data-n="${n.id}">
   <i style="background:${n.color};color:${n.ink}">${ICONS[n.id].replace('<svg', '<svg width="26" height="26"')}</i>
-  <strong>${esc(n.name)}</strong><span>${esc(n.desc)}</span><span>${count(n.id)} producto</span></button>`).join('');
+  <strong>${esc(n.name)}</strong><span>${esc(n.desc)}</span><span>${count(n.id)} ${count(n.id) === 1 ? 'producto' : 'productos'}</span></button>`).join('');
 document.getElementById('nrow').addEventListener('click', e => { const b = e.target.closest('.niche'); if (!b) return;
   setFiltro(b.dataset.n); document.getElementById('catalogo').scrollIntoView(); });
 document.getElementById('fnich').innerHTML = NICHOS.map(n => `<li><a href="#catalogo" data-n="${n.id}">${esc(n.name)}</a></li>`).join('');
